@@ -18,8 +18,8 @@ for predicted-benign cases), so the map always shows evidence *for the predictio
 
 Phase 7 step E: the default is now OCCLUSION (``--target-layer occlusion``): hide an 8 mm cube at a
 time and map how much the explained logit drops. Step R scored all methods on all 151 test nodules
-(results/phase7_R/EXPLAIN_SUMMARY.md): layer4 Grad-CAM (4x2x2) hit the nodule in 15% of cases, like
-an untrained network; occlusion in ~50%. Grad-CAM stays available (``--target-layer layer3`` etc.).
+(results/phase7_R/EXPLAIN_SUMMARY.md): layer4 Grad-CAM (4x2x2) hit the nodule in 5% of cases, worse
+than an untrained network (26%); occlusion in ~50%. Grad-CAM stays available (``--target-layer layer3`` etc.).
 Each case in the audit also gets the ball-mask scores of models/xai_metrics.py.
 
 Outputs: ``results/gradcam_hybrid_overlay.png`` and ``results/xai_cases_audit.json``.
@@ -323,7 +323,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         "threshold": thr, "threshold_source": thr_src, "n_test": int(len(scored)),
         "notes": [
             "CAMs explain the model's predicted class (logit sign-flipped for predicted-benign cases).",
-            "Occlusion maps: 7x7x7 grid of 8 mm cubes; Grad-CAM layer4 is only 4x2x2 (Phase 7 step R: hit rate 15%).",
+            "Occlusion maps: 7x7x7 grid of 8 mm cubes; Grad-CAM layer4 is only 4x2x2 (Phase 7 step R: hit rate 5%).",
             "ball_* = scores against a ball with the nodule's diameter (models/xai_metrics.py); concentration 1 = flat map.",
             "visual_gate_mean ~1 means the fusion gate favours the CT embedding over the tabular one.",
             "Grad-CAM shows where the CNN branch's evidence lies; it does not explain the tabular branch.",

@@ -46,15 +46,15 @@ Each heat map is scored against a ball with the nodule's diameter at the patch c
 
 | Hybrid (all features), 5 seeds | Concentration (1 = flat) | Hit rate | Centre of heat → nodule centre |
 |:--|:-:|:-:|:-:|
-| Grad-CAM layer4 (Part 2 method, 4×2×2) | 1.23 | 15% | 3.0 mm |
-| same network with **random weights** (sanity check) | 1.11 | 27% | 6.6 mm |
-| Grad-CAM layer3 (8×4×4) | 1.83 | 38% | 5.7 mm |
-| **Occlusion** (8 mm cube, stride 4 mm) | **2.24** | ≥ 52%\* | **2.5 mm** |
+| Grad-CAM layer4 (Part 2 method, 4×2×2) | 1.23 | **5%** | 3.0 mm |
+| same network with **random weights** (sanity check) | 1.11 | 26% | 6.6 mm |
+| Grad-CAM layer3 (8×4×4) | 1.83 | 35% | 5.7 mm |
+| **Occlusion** (8 mm cube, stride 4 mm) | **2.24** | **53%** | **2.5 mm** |
 | centre prior (trivial reference) | 8.40 | 100% | 0.0 mm |
 
-\* Occlusion maps have flat 4 mm plateaus. The first scoring used `argmax`, which picks a plateau corner, so occlusion hit rates were **understated**. The bug was found by a unit test and fixed on 30 Oct 2026; the re-score is pending (`FORCE=1 bash scripts/explain_on_gpu.sh phase7_R`). Concentration and distance were not affected.
+Hit rates use the centre of the hottest plateau. A first scoring used `argmax`, which picks a plateau's corner; a unit test caught it on 30 Oct 2026. Re-scoring moved occlusion from 52% to 53% and **layer4 Grad-CAM from 15% down to 5%**, because its upsampled 4×2×2 maps peak on flat edges. Concentration and distance were not affected.
 
-- **Layer4 Grad-CAM (the method used in Part 2) scores like an untrained network**, so it does not explain the model.
+- **Layer4 Grad-CAM (the method used in Part 2) scores worse than an untrained network** (hit 5% vs 26%), so it does not explain the model.
 - **Occlusion localises best** and is now the default (`pipelines/03_evaluate_xai.py`, the app). Most heat still spreads into the surrounding tissue, because an 8 mm occluder is about the size of the median nodule (9 mm).
 - **Sanity check passed:** rank correlation between trained and random-weights maps is −0.02 to 0.16.
 

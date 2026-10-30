@@ -51,7 +51,7 @@ FEATURE_GROUPS = {
     "Radiologist consensus": ["diameter_mm", "calcification", "texture"],
 }
 # Phase 7 step R scored these on all 151 test nodules (hit = hottest point on the nodule):
-# occlusion ~50%, Grad-CAM layer3 ~40%, layer4 15% (no better than an untrained network).
+# occlusion ~50%, Grad-CAM layer3 ~35-40%, layer4 5% (worse than an untrained network, 26%).
 LAYER_CHOICES = {"Occlusion, 8 mm cubes (best in our test)": OCCLUSION,
                  "Grad-CAM layer3 (8x4x4)": "layer3",
                  "Grad-CAM layer4 (4x2x2, failed our test)": "layer4"}
@@ -273,7 +273,7 @@ def show_explanation(bundle: Dict[str, Any], patch: np.ndarray, feats: np.ndarra
             f"hottest point {'**on**' if s['hit'] else '**not on**'} the nodule · "
             f"centre of the heat {s['com_dist_mm']:.1f} mm from the nodule centre.")
     st.info("How far to trust this: on all 151 test nodules (Phase 7 step R), occlusion put its hottest point on "
-            "the nodule in about 50% of cases and Grad-CAM layer4 in 15%, no better than an untrained network. "
+            "the nodule in about 50% of cases and Grad-CAM layer4 in 5%, worse than an untrained network (26%). "
             "Maps show where the CT evidence is; the Hybrid barely uses its feature table (shuffling it costs "
             "about 0.03 AUC), so the picture is most of its decision.")
 

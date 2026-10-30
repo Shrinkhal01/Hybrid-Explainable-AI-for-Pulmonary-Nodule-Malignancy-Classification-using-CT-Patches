@@ -125,3 +125,7 @@ Part 2 judged Grad-CAM on 4 hand-picked cases. Step R scores every map on all 15
 | **D: README rewritten**: 5-seed numbers, ablation, references, explanation scores, TCIA DOI 10.7937/K9/TCIA.2015.LO9QL9SX | Part 2's 0.937 came from one run on old patches; ground rule: cite the DOI | patch the old README | `results/phase7_R/SUMMARY.md`, `EXPLAIN_SUMMARY.md` |
 | **I: modality imbalance** written up (README limitations, app text) | measured, not guessed | leave as hypothesis | shuffle table: −0.03 AUC vs shuffle image: −0.32 (all features) |
 | App tested headless (`streamlit.testing`) on a tiny CPU model | catches runtime errors in the UI code | trust py_compile | 0 exceptions; occlusion is the default method |
+
+### Step E results
+- **Re-score after the plateau fix** (`FORCE=1 bash scripts/explain_on_gpu.sh phase7_R`), Hybrid with all 15 features, hit rate before → after: occlusion 52% → **53%**, Grad-CAM layer3 38% → 35%, **layer4 15% → 5%**, random weights 27% → 26%. The fix barely moved occlusion; it showed layer4 Grad-CAM is *worse* than an untrained network (its upsampled 4×2×2 maps peak on flat edges, and argmax had picked lucky corners). Concentration and distance unchanged.
+- **Apple MPS measured** on the user's MacBook (M-series, 8 GB): `Using Apple MPS GPU`, 2 epochs on 64 nodules → about **14 s per epoch** (2 batches of 32). The H200 needs 0.4 s per epoch for all 703 → the Mac is for smoke tests, the server for real runs.

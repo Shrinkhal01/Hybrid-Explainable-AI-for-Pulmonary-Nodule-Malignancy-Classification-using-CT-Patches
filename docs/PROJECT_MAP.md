@@ -1,6 +1,6 @@
 # Project map: where am I?
 
-> **Now:** Phase 7 (SPARE), steps **S, P, A, R, E done** -> re-score explanations (plateau fix), write `docs/PHASE_7.md`, then merge.
+> **Now:** Phase 7 (SPARE), steps **S, P, A, R, E done** -> write `docs/PHASE_7.md` (from memory), then merge into `main`.
 > **Next phase:** Phase 8 = better model (**BASIC**: Bar, Architecture, Stronger augmentation, Integration, Calibration).
 > **Work on branch:** `phase-7-resampling` (not `main`!)
 > Read this file first whenever you come back after a break.
@@ -76,8 +76,8 @@ What it means:
 - [x] **S** Spacing: 1 mm isotropic, 32 mm cube
 - [x] **P** Patient check: 545 patients, 0 shared between splits
 - [x] **A** Ablation + 5 seeds
-- [x] **R** Re-explain: all 151 test nodules scored -> layer4 Grad-CAM = untrained network (hit 15%),
-  occlusion best (hit >= 52%, re-score pending after the plateau fix), Hybrid ignores its table
+- [x] **R** Re-explain: all 151 test nodules scored -> layer4 Grad-CAM worse than an untrained network
+  (hit 5% vs 26%), occlusion best (hit 53%, 2.5 mm from the centre), Hybrid ignores its table
 - [x] **E** Extras (MEDIC): Mac MPS fallback, occlusion as default explanation, DOI + honest README,
   imbalance note (calibration moved to Phase 8)
 - [ ] `docs/PHASE_7.md`: your own notes, from memory (still empty)

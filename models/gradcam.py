@@ -12,7 +12,7 @@ Native CAM resolution for a 32^3 input: layer4 -> 4x2x2, layer3 -> 8x4x4 (very c
 Works for both ``HybridNoduleNet`` and ``Pure3DResNet`` (both expose ``.backbone``).
 
 Phase 7 step R measured these maps on all 151 test nodules (results/phase7_R/EXPLAIN_SUMMARY.md):
-layer4 scored like an untrained network (hit rate 15%), occlusion localised best (hit rate ~50%).
+layer4 scored worse than an untrained network (hit rate 5% vs 26%), occlusion localised best (~50%).
 So :func:`occlusion_map` is the default explanation from Phase 7 step E on.
 """
 from __future__ import annotations
