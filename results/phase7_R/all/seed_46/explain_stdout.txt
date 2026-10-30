@@ -4,17 +4,17 @@ EXPLANATIONS ON 151 TEST NODULES  (concentration: 1 = flat map; centre_prior = t
 ====================================================================================================
        model                method  concentration_median  concentration_mean  hit_rate  mass_in_mean  com_dist_mm_mean  all_zero
 B: 3D ResNet          centre_prior                 8.400               7.234     1.000         0.252             0.000     0.000
-B: 3D ResNet        gradcam_layer2                 1.438               1.417     0.412         0.146             5.415    32.000
-B: 3D ResNet        gradcam_layer3                 1.924               2.094     0.556         0.148             6.009    27.000
-B: 3D ResNet        gradcam_layer4                 1.261               1.261     0.149         0.097             3.713     3.000
-B: 3D ResNet         occlusion_8mm                 3.261               6.540     0.536         0.303             2.484     0.000
-B: 3D ResNet random_weights_layer3                 0.975               1.134     0.106         0.088             5.946     0.000
+B: 3D ResNet        gradcam_layer2                 1.438               1.417     0.412         0.146             5.416    32.000
+B: 3D ResNet        gradcam_layer3                 1.925               2.095     0.556         0.148             6.007    27.000
+B: 3D ResNet        gradcam_layer4                 1.261               1.261     0.047         0.097             3.713     3.000
+B: 3D ResNet         occlusion_8mm                 3.261               6.540     0.576         0.303             2.484     0.000
+B: 3D ResNet random_weights_layer3                 0.975               1.135     0.106         0.088             5.942     0.000
    C: Hybrid          centre_prior                 8.400               7.234     1.000         0.252             0.000     0.000
-   C: Hybrid        gradcam_layer2                 1.150               1.735     0.192         0.102             5.287     0.000
-   C: Hybrid        gradcam_layer3                 2.259               3.411     0.300         0.128             6.440     1.000
-   C: Hybrid        gradcam_layer4                 1.212               1.240     0.146         0.093             2.557     0.000
+   C: Hybrid        gradcam_layer2                 1.150               1.731     0.199         0.102             5.291     0.000
+   C: Hybrid        gradcam_layer3                 2.259               3.411     0.280         0.128             6.441     1.000
+   C: Hybrid        gradcam_layer4                 1.212               1.240     0.040         0.093             2.557     0.000
    C: Hybrid         occlusion_8mm                 1.768               4.539     0.490         0.276             2.817     0.000
-   C: Hybrid random_weights_layer3                 1.106               0.921     0.272         0.098             6.642     0.000
+   C: Hybrid random_weights_layer3                 1.106               0.920     0.258         0.098             6.641     0.000
 
 Sanity check, rank correlation trained vs random-weights Grad-CAM (layer3): C: Hybrid -0.00, B: 3D ResNet 0.15
 

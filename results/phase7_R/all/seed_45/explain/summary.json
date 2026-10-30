@@ -22,7 +22,7 @@
           2
         ]
       },
-      "sanity_spearman_trained_vs_random_layer3_mean": 0.15250198911018875,
+      "sanity_spearman_trained_vs_random_layer3_mean": 0.15152172763619434,
       "methods": {
         "centre_prior": {
           "concentration_median": 8.4,
@@ -33,25 +33,25 @@
           "all_zero": 0.0
         },
         "gradcam_layer2": {
-          "concentration_median": 0.8049,
-          "concentration_mean": 0.8041,
+          "concentration_median": 0.8051,
+          "concentration_mean": 0.804,
           "hit_rate": 0.1933,
           "mass_in_mean": 0.0914,
-          "com_dist_mm_mean": 4.9272,
+          "com_dist_mm_mean": 4.9292,
           "all_zero": 1.0
         },
         "gradcam_layer3": {
-          "concentration_median": 1.1625,
+          "concentration_median": 1.1631,
           "concentration_mean": 2.0814,
-          "hit_rate": 0.3778,
+          "hit_rate": 0.3481,
           "mass_in_mean": 0.1056,
-          "com_dist_mm_mean": 4.4971,
+          "com_dist_mm_mean": 4.4969,
           "all_zero": 16.0
         },
         "gradcam_layer4": {
           "concentration_median": 1.2248,
           "concentration_mean": 1.2075,
-          "hit_rate": 0.1457,
+          "hit_rate": 0.0464,
           "mass_in_mean": 0.0939,
           "com_dist_mm_mean": 3.035,
           "all_zero": 0.0
@@ -65,11 +65,11 @@
           "all_zero": 0.0
         },
         "random_weights_layer3": {
-          "concentration_median": 1.1408,
-          "concentration_mean": 0.9463,
-          "hit_rate": 0.2781,
+          "concentration_median": 1.1407,
+          "concentration_mean": 0.9465,
+          "hit_rate": 0.2649,
           "mass_in_mean": 0.0986,
-          "com_dist_mm_mean": 6.5233,
+          "com_dist_mm_mean": 6.5225,
           "all_zero": 0.0
         }
       }
@@ -93,7 +93,7 @@
           2
         ]
       },
-      "sanity_spearman_trained_vs_random_layer3_mean": 0.15491125936004937,
+      "sanity_spearman_trained_vs_random_layer3_mean": 0.15600793257446804,
       "methods": {
         "centre_prior": {
           "concentration_median": 8.4,
@@ -104,25 +104,25 @@
           "all_zero": 0.0
         },
         "gradcam_layer2": {
-          "concentration_median": 0.3828,
-          "concentration_mean": 0.8627,
-          "hit_rate": 0.1448,
-          "mass_in_mean": 0.0765,
-          "com_dist_mm_mean": 6.4996,
+          "concentration_median": 0.3831,
+          "concentration_mean": 0.8626,
+          "hit_rate": 0.1379,
+          "mass_in_mean": 0.0766,
+          "com_dist_mm_mean": 6.5017,
           "all_zero": 6.0
         },
         "gradcam_layer3": {
-          "concentration_median": 1.32,
-          "concentration_mean": 2.1016,
-          "hit_rate": 0.3913,
+          "concentration_median": 1.3196,
+          "concentration_mean": 2.1024,
+          "hit_rate": 0.3768,
           "mass_in_mean": 0.1249,
-          "com_dist_mm_mean": 6.4771,
+          "com_dist_mm_mean": 6.4769,
           "all_zero": 13.0
         },
         "gradcam_layer4": {
           "concentration_median": 1.2249,
           "concentration_mean": 1.243,
-          "hit_rate": 0.1523,
+          "hit_rate": 0.0464,
           "mass_in_mean": 0.0958,
           "com_dist_mm_mean": 3.3137,
           "all_zero": 0.0
@@ -130,17 +130,17 @@
         "occlusion_8mm": {
           "concentration_median": 1.8164,
           "concentration_mean": 5.0281,
-          "hit_rate": 0.5099,
+          "hit_rate": 0.5033,
           "mass_in_mean": 0.2891,
           "com_dist_mm_mean": 2.6766,
           "all_zero": 0.0
         },
         "random_weights_layer3": {
-          "concentration_median": 0.9643,
-          "concentration_mean": 1.176,
+          "concentration_median": 0.9649,
+          "concentration_mean": 1.178,
           "hit_rate": 0.1126,
           "mass_in_mean": 0.0888,
-          "com_dist_mm_mean": 6.2206,
+          "com_dist_mm_mean": 6.2199,
           "all_zero": 0.0
         }
       }

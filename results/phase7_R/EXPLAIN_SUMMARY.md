@@ -4,29 +4,29 @@ Concentration = share of the map on the nodule / share of the cube the nodule fi
 
 | features | model | method | seeds | concentration (median per seed) | hit rate | centre-of-mass distance | all-zero maps |
 |:--|:--|:--|:-:|:-:|:-:|:-:|:-:|
-| all | B: 3D ResNet | gradcam_layer4 | 5 | 1.25 ± 0.02 | 15% ± 0% | 3.3 mm | 1% |
-| all | B: 3D ResNet | gradcam_layer3 | 5 | 1.82 ± 0.46 | 42% ± 13% | 5.8 mm | 6% |
+| all | B: 3D ResNet | gradcam_layer4 | 5 | 1.25 ± 0.02 | 5% ± 0% | 3.3 mm | 1% |
+| all | B: 3D ResNet | gradcam_layer3 | 5 | 1.82 ± 0.46 | 40% ± 13% | 5.8 mm | 6% |
 | all | B: 3D ResNet | gradcam_layer2 | 5 | 1.12 ± 0.57 | 27% ± 11% | 5.4 mm | 5% |
-| all | B: 3D ResNet | occlusion_8mm | 5 | 2.55 ± 1.15 | 52% ± 4% | 2.6 mm | 0% |
+| all | B: 3D ResNet | occlusion_8mm | 5 | 2.55 ± 1.15 | 54% ± 5% | 2.6 mm | 0% |
 | all | B: 3D ResNet | random_weights_layer3 | 5 | 0.97 ± 0.01 | 11% ± 1% | 6.2 mm | 0% |
 | all | B: 3D ResNet | centre_prior | 5 | 8.40 ± 0.00 | 100% ± 0% | 0.0 mm | 0% |
-| all | C: Hybrid | gradcam_layer4 | 5 | 1.23 ± 0.03 | 15% ± 0% | 3.0 mm | 1% |
-| all | C: Hybrid | gradcam_layer3 | 5 | 1.83 ± 0.44 | 38% ± 6% | 5.7 mm | 4% |
+| all | C: Hybrid | gradcam_layer4 | 5 | 1.23 ± 0.03 | 5% ± 0% | 3.0 mm | 1% |
+| all | C: Hybrid | gradcam_layer3 | 5 | 1.83 ± 0.44 | 35% ± 6% | 5.7 mm | 4% |
 | all | C: Hybrid | gradcam_layer2 | 5 | 1.07 ± 0.32 | 25% ± 9% | 5.1 mm | 0% |
-| all | C: Hybrid | occlusion_8mm | 5 | 2.24 ± 1.13 | 52% ± 7% | 2.5 mm | 0% |
-| all | C: Hybrid | random_weights_layer3 | 5 | 1.11 ± 0.07 | 27% ± 1% | 6.6 mm | 0% |
+| all | C: Hybrid | occlusion_8mm | 5 | 2.24 ± 1.13 | 53% ± 7% | 2.5 mm | 0% |
+| all | C: Hybrid | random_weights_layer3 | 5 | 1.11 ± 0.07 | 26% ± 1% | 6.6 mm | 0% |
 | all | C: Hybrid | centre_prior | 5 | 8.40 ± 0.00 | 100% ± 0% | 0.0 mm | 0% |
-| image | B: 3D ResNet | gradcam_layer4 | 5 | 1.25 ± 0.03 | 15% ± 0% | 3.6 mm | 2% |
-| image | B: 3D ResNet | gradcam_layer3 | 5 | 1.88 ± 0.55 | 40% ± 7% | 5.7 mm | 8% |
-| image | B: 3D ResNet | gradcam_layer2 | 5 | 1.02 ± 0.38 | 29% ± 16% | 5.7 mm | 0% |
-| image | B: 3D ResNet | occlusion_8mm | 5 | 1.84 ± 1.01 | 48% ± 6% | 2.6 mm | 0% |
+| image | B: 3D ResNet | gradcam_layer4 | 5 | 1.25 ± 0.03 | 5% ± 0% | 3.6 mm | 2% |
+| image | B: 3D ResNet | gradcam_layer3 | 5 | 1.88 ± 0.55 | 37% ± 6% | 5.7 mm | 8% |
+| image | B: 3D ResNet | gradcam_layer2 | 5 | 1.02 ± 0.39 | 29% ± 16% | 5.7 mm | 0% |
+| image | B: 3D ResNet | occlusion_8mm | 5 | 1.84 ± 1.01 | 49% ± 6% | 2.6 mm | 0% |
 | image | B: 3D ResNet | random_weights_layer3 | 5 | 0.97 ± 0.02 | 11% ± 1% | 6.4 mm | 0% |
 | image | B: 3D ResNet | centre_prior | 5 | 8.40 ± 0.00 | 100% ± 0% | 0.0 mm | 0% |
-| image | C: Hybrid | gradcam_layer4 | 5 | 1.28 ± 0.02 | 15% ± 0% | 2.8 mm | 1% |
-| image | C: Hybrid | gradcam_layer3 | 5 | 1.77 ± 0.67 | 44% ± 5% | 5.3 mm | 11% |
+| image | C: Hybrid | gradcam_layer4 | 5 | 1.28 ± 0.02 | 5% ± 0% | 2.8 mm | 1% |
+| image | C: Hybrid | gradcam_layer3 | 5 | 1.77 ± 0.67 | 41% ± 3% | 5.3 mm | 11% |
 | image | C: Hybrid | gradcam_layer2 | 5 | 0.93 ± 0.28 | 25% ± 9% | 5.5 mm | 1% |
-| image | C: Hybrid | occlusion_8mm | 5 | 1.83 ± 0.91 | 50% ± 5% | 2.6 mm | 0% |
-| image | C: Hybrid | random_weights_layer3 | 5 | 1.08 ± 0.00 | 18% ± 1% | 7.3 mm | 0% |
+| image | C: Hybrid | occlusion_8mm | 5 | 1.83 ± 0.91 | 51% ± 5% | 2.6 mm | 0% |
+| image | C: Hybrid | random_weights_layer3 | 5 | 1.08 ± 0.01 | 18% ± 0% | 7.3 mm | 0% |
 | image | C: Hybrid | centre_prior | 5 | 8.40 ± 0.00 | 100% ± 0% | 0.0 mm | 0% |
 
 ## Sanity check (Grad-CAM layer3, trained vs random weights)

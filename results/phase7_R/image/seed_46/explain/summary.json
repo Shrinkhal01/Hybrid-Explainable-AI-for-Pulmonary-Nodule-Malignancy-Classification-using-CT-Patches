@@ -22,7 +22,7 @@
           2
         ]
       },
-      "sanity_spearman_trained_vs_random_layer3_mean": 0.02047934789256685,
+      "sanity_spearman_trained_vs_random_layer3_mean": 0.023935753104997404,
       "methods": {
         "centre_prior": {
           "concentration_median": 8.4,
@@ -33,25 +33,25 @@
           "all_zero": 0.0
         },
         "gradcam_layer2": {
-          "concentration_median": 0.8445,
-          "concentration_mean": 1.3618,
+          "concentration_median": 0.8447,
+          "concentration_mean": 1.3615,
           "hit_rate": 0.2057,
           "mass_in_mean": 0.1331,
-          "com_dist_mm_mean": 5.9397,
+          "com_dist_mm_mean": 5.9466,
           "all_zero": 10.0
         },
         "gradcam_layer3": {
-          "concentration_median": 1.2057,
-          "concentration_mean": 1.5961,
-          "hit_rate": 0.3971,
-          "mass_in_mean": 0.1055,
-          "com_dist_mm_mean": 6.0622,
-          "all_zero": 15.0
+          "concentration_median": 1.2065,
+          "concentration_mean": 1.607,
+          "hit_rate": 0.3778,
+          "mass_in_mean": 0.1063,
+          "com_dist_mm_mean": 5.9935,
+          "all_zero": 16.0
         },
         "gradcam_layer4": {
           "concentration_median": 1.2859,
           "concentration_mean": 1.261,
-          "hit_rate": 0.1457,
+          "hit_rate": 0.0397,
           "mass_in_mean": 0.0948,
           "com_dist_mm_mean": 3.2254,
           "all_zero": 0.0
@@ -59,17 +59,17 @@
         "occlusion_8mm": {
           "concentration_median": 2.3175,
           "concentration_mean": 4.6624,
-          "hit_rate": 0.5232,
+          "hit_rate": 0.5298,
           "mass_in_mean": 0.264,
           "com_dist_mm_mean": 2.6998,
           "all_zero": 0.0
         },
         "random_weights_layer3": {
-          "concentration_median": 1.0824,
-          "concentration_mean": 1.1561,
-          "hit_rate": 0.1854,
-          "mass_in_mean": 0.1073,
-          "com_dist_mm_mean": 7.5242,
+          "concentration_median": 1.0812,
+          "concentration_mean": 1.1558,
+          "hit_rate": 0.1722,
+          "mass_in_mean": 0.1074,
+          "com_dist_mm_mean": 7.5265,
           "all_zero": 0.0
         }
       }
@@ -93,7 +93,7 @@
           2
         ]
       },
-      "sanity_spearman_trained_vs_random_layer3_mean": 0.19055246573824222,
+      "sanity_spearman_trained_vs_random_layer3_mean": 0.18963091876158028,
       "methods": {
         "centre_prior": {
           "concentration_median": 8.4,
@@ -105,16 +105,16 @@
         },
         "gradcam_layer2": {
           "concentration_median": 1.228,
-          "concentration_mean": 1.5644,
+          "concentration_mean": 1.5645,
           "hit_rate": 0.4362,
           "mass_in_mean": 0.1412,
-          "com_dist_mm_mean": 6.4134,
+          "com_dist_mm_mean": 6.4156,
           "all_zero": 2.0
         },
         "gradcam_layer3": {
           "concentration_median": 2.0124,
-          "concentration_mean": 2.699,
-          "hit_rate": 0.4762,
+          "concentration_mean": 2.6987,
+          "hit_rate": 0.449,
           "mass_in_mean": 0.1299,
           "com_dist_mm_mean": 5.7308,
           "all_zero": 4.0
@@ -122,7 +122,7 @@
         "gradcam_layer4": {
           "concentration_median": 1.2552,
           "concentration_mean": 1.1877,
-          "hit_rate": 0.1507,
+          "hit_rate": 0.0479,
           "mass_in_mean": 0.094,
           "com_dist_mm_mean": 3.6906,
           "all_zero": 5.0
@@ -130,17 +130,17 @@
         "occlusion_8mm": {
           "concentration_median": 1.2675,
           "concentration_mean": 4.4014,
-          "hit_rate": 0.4437,
+          "hit_rate": 0.4834,
           "mass_in_mean": 0.2723,
           "com_dist_mm_mean": 2.4809,
           "all_zero": 0.0
         },
         "random_weights_layer3": {
           "concentration_median": 0.9662,
-          "concentration_mean": 1.1288,
+          "concentration_mean": 1.1244,
           "hit_rate": 0.106,
           "mass_in_mean": 0.0873,
-          "com_dist_mm_mean": 6.5832,
+          "com_dist_mm_mean": 6.5824,
           "all_zero": 0.0
         }
       }
