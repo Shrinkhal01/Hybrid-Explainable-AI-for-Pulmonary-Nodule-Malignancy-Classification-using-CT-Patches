@@ -1,5 +1,5 @@
 {
-  "checkpoint": "/scratch/mtech_shrinkhal/2026-hybrid-nodule-v2/results/best_hybrid_net.pth",
+  "checkpoint": "<scratch>/2026-hybrid-nodule-v2/results/best_hybrid_net.pth",
   "checkpoint_epoch": 19,
   "checkpoint_val_auc": 0.9232088414634146,
   "target_layer": "backbone.layer4[-1]",

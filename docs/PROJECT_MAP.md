@@ -90,7 +90,7 @@ What it means:
 - Shuffled-label check (RF with random labels should score ~0.5 -> proves no leak)
 - 28 nodules > 32 mm are still cut at the edge
 
-**Bigger open question:** detection in full CT scans -> to decide with the professor.
+**Bigger open question:** detection in full CT scans -> to be decided.
 
 ---
 

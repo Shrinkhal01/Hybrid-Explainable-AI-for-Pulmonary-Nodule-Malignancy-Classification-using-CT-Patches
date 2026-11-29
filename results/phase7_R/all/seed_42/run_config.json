@@ -25,7 +25,7 @@
     "best_val_auc": 0.8882431402439025
   },
   "args": {
-    "processed_dir": "/scratch/mtech_shrinkhal/2026-hybrid-nodule-v2/data/processed",
+    "processed_dir": "<scratch>/2026-hybrid-nodule-v2/data/processed",
     "results_dir": "results/phase7_R/all/seed_42",
     "models": [
       "rf",
