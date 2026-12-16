@@ -20,6 +20,8 @@ import torch
 from sklearn.metrics import roc_auc_score, roc_curve
 from torch.utils.data import DataLoader, Dataset
 
+from models.shape_features import SHAPE_COLS
+
 log = logging.getLogger("day2")
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -37,7 +39,11 @@ FEATURE_COLS: list[str] = [
 # readers who gave the malignancy label. "image" = only what is measured from the CT patch.
 RATING_FEATURE_COLS: list[str] = ["diameter_mm", "calcification", "texture"]
 IMAGE_FEATURE_COLS: list[str] = [c for c in FEATURE_COLS if c not in RATING_FEATURE_COLS]  # 12
-FEATURE_SETS: dict[str, list[str]] = {"all": FEATURE_COLS, "image": IMAGE_FEATURE_COLS}
+# Phase 8 rung 1: "shape" = the 12 HU statistics + 12 size/shape features measured by code from the
+# patch (models/shape_features.py -> data/processed/shape_features.csv). Still no radiologist input.
+SHAPE_FEATURE_COLS: list[str] = IMAGE_FEATURE_COLS + SHAPE_COLS  # 24
+SHAPE_CSV = "shape_features.csv"
+FEATURE_SETS: dict[str, list[str]] = {"all": FEATURE_COLS, "image": IMAGE_FEATURE_COLS, "shape": SHAPE_FEATURE_COLS}
 PATCH_SHAPE = (32, 32, 32)
 
 
@@ -122,6 +128,11 @@ def load_split(name: str, processed_dir: Path = PROCESSED_DIR, limit: Optional[i
         raise ValueError(f"{path.name} contains NaN/inf in feature columns")
     if not set(df["label"].unique()) <= {0, 1}:
         raise ValueError(f"{path.name}: labels must be in {{0, 1}}")
+    shape_csv = processed_dir / SHAPE_CSV            # Phase 8: measured shape features, if computed
+    if shape_csv.exists():
+        df = df.merge(pd.read_csv(shape_csv), on="nodule_id", how="left", validate="1:1")
+        if df[SHAPE_COLS].isna().any().any():
+            raise ValueError(f"{shape_csv.name} lacks some {name} nodules -- rerun pipelines/06_shape_features.py")
     if limit is not None and limit < len(df):
         # one sample per class, then concat. Not groupby().apply(): pandas >= 3.0 drops the
         # grouping column ("label") from what apply() returns -> KeyError: 'label' downstream
@@ -204,6 +215,10 @@ class NoduleDataset(Dataset):
         self.df = df.reset_index(drop=True)
         self.augment = augment
         self.feature_cols = list(feature_cols) if feature_cols is not None else FEATURE_COLS
+        absent = [c for c in self.feature_cols if c not in self.df.columns]
+        if absent:
+            raise KeyError(f"missing feature columns {absent[:3]}... -- for --features shape run "
+                           f"pipelines/06_shape_features.py first (writes data/processed/{SHAPE_CSV})")
         vols = []
         for p in self.df["patch_path"]:
             path = resolve_patch_path(p, root)

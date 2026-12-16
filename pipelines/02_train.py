@@ -27,6 +27,9 @@ Usage
     python pipelines/02_train.py --epochs 2 --limit 64 --results-dir /tmp/smoke   # quick smoke test
     python pipelines/02_train.py --features image --seed 43 --results-dir results/x  # Phase 7 ablation:
         RF + Hybrid get only the 12 image-derived features (no radiologist ratings)
+    python pipelines/02_train.py --features shape --modality-dropout 0.3 ...           # Phase 8 rung 2:
+        + 12 code-measured shape features; the Hybrid sees a blank CT for 30% of training samples
+        so it must also learn to use the table (Phase 7: shuffling the table cost only 0.001 AUC)
     (CUDA is required by default; --allow-cpu permits a Mac (Apple MPS if it works, else CPU) for small runs)
     python pipelines/02_train.py --allow-cpu --limit 64 --epochs 2 --num-workers 0 --results-dir /tmp/mac   # MacBook
 """
@@ -68,6 +71,14 @@ MODEL_LABELS = {
 # --------------------------------------------------------------------------- #
 # Deep-model training
 # --------------------------------------------------------------------------- #
+def blank_volumes(vol: torch.Tensor, p: float) -> torch.Tensor:
+    """Modality dropout: each sample's CT patch is replaced by empty air (0) with probability p."""
+    if p <= 0:
+        return vol
+    keep = (torch.rand(vol.shape[0], device=vol.device) >= p).to(vol.dtype)
+    return vol * keep.view(-1, *([1] * (vol.ndim - 1)))
+
+
 def train_deep_model(
     name: str,
     model: nn.Module,
@@ -102,6 +113,8 @@ def train_deep_model(
             vol = batch["volume"].to(device, non_blocking=True)
             tab = batch["tabular"].to(device, non_blocking=True)
             target = batch["label"].to(device, non_blocking=True)
+            if name == "hybrid_net":
+                vol = blank_volumes(vol, args.modality_dropout)
             optimizer.zero_grad(set_to_none=True)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_amp):
                 logits = model(vol, tab)
@@ -172,6 +185,8 @@ def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     p.add_argument("--features", choices=list(FEATURE_SETS), default="all",
                    help="tabular inputs for RF + Hybrid: 'all' = 15 (incl. 3 radiologist ratings), "
                         "'image' = 12 measured from the CT patch only (Phase 7 ablation)")
+    p.add_argument("--modality-dropout", type=float, default=0.0,
+                   help="Hybrid only: probability of blanking a training sample's CT patch (rung 2, e.g. 0.3)")
     p.add_argument("--num-workers", type=int, default=4, help="DataLoader workers (pin_memory is on for CUDA)")
     p.add_argument("--pretrained", action="store_true", help="init the 3D ResNet from Kinetics-400 (downloads)")
     p.add_argument("--no-amp", action="store_true", help="disable bf16 autocast on CUDA")
@@ -210,6 +225,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     rows: List[Dict[str, Any]] = []
     test_preds = pd.DataFrame({"nodule_id": test_df["nodule_id"], "label": y_test})
+    val_preds = pd.DataFrame({"nodule_id": val_df["nodule_id"], "label": y_val})  # rung 3: calibration
     run_info: Dict[str, Any] = {}
 
     # ---- Model A: Random Forest ------------------------------------------
@@ -220,6 +236,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         rf.save(args.results_dir / "baseline_rf.joblib")
         rows.append(evaluate_model("rf", y_val, p_val, y_test, p_test, args.n_boot, args.seed))
         test_preds["prob_rf"] = p_test
+        val_preds["prob_rf"] = p_val
         run_info["rf_feature_importances"] = rf.feature_importances()
         log.info("[rf] val_auc=%.4f test_auc=%.4f", rows[-1]["val_auc"], rows[-1]["roc_auc"])
 
@@ -253,6 +270,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             p_test = predict_probs(model, loaders["test"], device, use_amp)
             rows.append(evaluate_model(key, y_val, p_val, y_test, p_test, args.n_boot, args.seed))
             test_preds[f"prob_{key}"] = p_test
+            val_preds[f"prob_{key}"] = p_val
             run_info[tag] = info
             log.info("[%s] best epoch %d val_auc=%.4f | test_auc=%.4f", tag, info["best_epoch"],
                      info["best_val_auc"], rows[-1]["roc_auc"])
@@ -261,6 +279,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     table = pd.DataFrame(rows)
     table.to_csv(args.results_dir / "model_comparison_metrics.csv", index=False)
     test_preds.to_csv(args.results_dir / "test_predictions.csv", index=False)
+    val_preds.to_csv(args.results_dir / "val_predictions.csv", index=False)
     run_info.update({
         "args": {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()},
         "device": str(device), "torch": torch.__version__, "pos_weight": pos_weight,

@@ -4,6 +4,7 @@
 #
 #   GPU=1 bash scripts/train_on_gpu.sh phase7_A                       # all + image, seeds 42-46
 #   GPU=1 FEATURES="all" SEEDS="42" bash scripts/train_on_gpu.sh quick  # one run, like Run 1
+#   GPU=1 FEATURES="shape" EXTRA_ARGS="--modality-dropout 0.3" bash scripts/train_on_gpu.sh phase8_rung2
 #
 # Layout: results/<run>/<feature set>/seed_<n>/   (+ results/<run>/SUMMARY.md at the end)
 # Steps:  check GPU + torch -> verify the processed data -> 1-epoch smoke test ->
@@ -17,6 +18,7 @@ GPU="${GPU:-0}"                        # which of the 4 H200s to use (check nvid
 FEATURES="${FEATURES:-all image}"      # all = 15 features, image = 12 (no radiologist ratings)
 SEEDS="${SEEDS:-42 43 44 45 46}"       # several seeds -> mean +- SD instead of one lucky number
 EPOCHS="${EPOCHS:-40}"
+EXTRA_ARGS="${EXTRA_ARGS:-}"           # passed to 02_train.py, e.g. "--modality-dropout 0.3"
 ALLOW_CPU="${ALLOW_CPU:-0}"            # 1 = debug run without a GPU (Mac / laptop), very slow
 CPU_FLAG=""; [ "${ALLOW_CPU}" = "1" ] && CPU_FLAG="--allow-cpu"
 cd "$(dirname "$0")/.."                # repo root, wherever you start from
@@ -28,7 +30,7 @@ export PYTHONUNBUFFERED=1              # print lines immediately (live log)
 
 exec > >(tee -a "${LOG}") 2>&1         # copy all output into the log file
 echo "=== ${RUN_NAME} | $(date) | host $(hostname) | GPU ${GPU} | commit $(git rev-parse --short HEAD 2>/dev/null || echo none)"
-echo "=== feature sets: ${FEATURES} | seeds: ${SEEDS} | epochs: ${EPOCHS}"
+echo "=== feature sets: ${FEATURES} | seeds: ${SEEDS} | epochs: ${EPOCHS} | extra: ${EXTRA_ARGS:-none}"
 
 export ALLOW_CPU
 command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=index,name,memory.used,memory.total,utilization.gpu --format=csv
@@ -43,9 +45,14 @@ PY
 echo "--- verify processed data (patch shape, splits, patient check)"
 python 01_data_pipeline.py --verify-only
 
+if [[ " ${FEATURES} " == *" shape "* ]] && [ ! -e data/processed/shape_features.csv ]; then
+  echo "--- measuring nodule size/shape from the patches (Phase 8 rung 1, ~15 s)"
+  python pipelines/06_shape_features.py
+fi
+
 echo "--- smoke test: 1 epoch on 64 nodules per feature set (results thrown away)"
 for FS in ${FEATURES}; do
-  python pipelines/02_train.py --features "${FS}" --epochs 1 --limit 64 ${CPU_FLAG} --results-dir "/tmp/smoke_${RUN_NAME}_${FS}_$$"
+  python pipelines/02_train.py --features "${FS}" --epochs 1 --limit 64 ${CPU_FLAG} ${EXTRA_ARGS} --results-dir "/tmp/smoke_${RUN_NAME}_${FS}_$$"
 done
 
 SECONDS=0
@@ -56,7 +63,7 @@ for FS in ${FEATURES}; do
       echo "--- ${FS} / seed ${SEED}: already done, skipping"; continue
     fi
     echo "--- ${FS} / seed ${SEED}: train"
-    python pipelines/02_train.py --features "${FS}" --seed "${SEED}" --epochs "${EPOCHS}" ${CPU_FLAG} --results-dir "${OUT}"
+    python pipelines/02_train.py --features "${FS}" --seed "${SEED}" --epochs "${EPOCHS}" ${CPU_FLAG} ${EXTRA_ARGS} --results-dir "${OUT}"
     echo "--- ${FS} / seed ${SEED}: Grad-CAM"
     python pipelines/03_evaluate_xai.py --results-dir "${OUT}"
     echo "--- ${FS} / seed ${SEED}: figures + significance tests"

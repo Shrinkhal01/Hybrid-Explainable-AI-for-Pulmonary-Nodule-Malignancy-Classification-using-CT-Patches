@@ -1,0 +1,48 @@
+THE NODULE STORY  -  voice-over transcript
+Project: Hybrid Explainable AI for lung nodule malignancy prediction (LIDC-IDRI)
+Length: 4 min 39 s at about 150 words per minute (12 scenes).
+
+How to use: paste each scene into your text-to-speech tool. Each [m:ss] is where that scene starts in the video.
+If your voice runs faster or slower, either change the voice speed, or split the audio per scene and place each clip at its start time.
+Numbers are written as words on purpose, so the voice reads them correctly.
+
+------------------------------------------------------------
+
+[0:00] Scene 1: Hello
+Hi! In the next few minutes, we will show you our project: a hybrid, explainable AI that looks at lung CT scans and predicts whether a lung nodule is likely to be cancer.
+
+[0:14] Scene 2: Nodules and votes
+A lung nodule is a small round spot in the lung. Most nodules are harmless, but some are cancer. In the LIDC-IDRI dataset, up to four radiologists looked at each nodule and gave it a score from one to five. We took the average. Below three means benign, above three means malignant, and exactly three is too unsure, so we left those out. That gave us one thousand nodules: five hundred and fifty-four benign and four hundred and forty-six malignant.
+
+[0:48] Scene 3: Pancake to ball
+For every nodule, we cut a small cube out of the CT scan. But scanners are different. Some take a slice every half millimetre, others every two and a half millimetres. So the same round nodule looked like a ball in one scan and a flat pancake in another. We fixed this by resampling every cube to one millimetre in every direction. Now every cube is thirty-two millimetres wide, and a ball always looks like a ball.
+
+[1:20] Scene 4: A fair exam
+Next, we split the data for a fair exam. Seven hundred and three nodules to learn from, one hundred and forty-six to check progress, and one hundred and fifty-one for the final test. We used a register of patients to make sure that no patient appears in two groups. Otherwise the model could recognise a person's lungs instead of learning about nodules.
+
+[1:46] Scene 5: Three students
+Then we trained three students. The Random Forest reads only a sheet of fifteen numbers about the nodule, like its size and brightness. The 3D ResNet looks only at the picture, the cube itself. And the Hybrid does both: it looks at the picture, reads the sheet, and a mixing knob decides how much to trust each one.
+
+[2:11] Scene 6: Training
+Training was fast. On one H200 graphics card, each model learned for forty rounds in under a minute. After every round, we checked it on the progress group and kept the best version. The final test group was used only once, at the very end.
+
+[2:30] Scene 7: The scores
+We measure with a score called AUC. It is the chance that the model ranks a random cancer above a random harmless nodule. One means perfect, and zero point five means guessing. With all fifteen numbers, the Random Forest scored about zero point nine four, the Hybrid zero point nine two, and the picture-only ResNet zero point eight nine.
+
+[2:55] Scene 8: The twist
+But there was a catch. Three of those fifteen numbers, size, calcification and texture, were written by the same radiologists who gave the labels. That is like having hints from the answer key. So we removed them. The Random Forest fell from zero point nine four to zero point six seven. The Hybrid stayed at zero point nine. So the deep models really learn from the CT image itself.
+
+[3:24] Scene 9: Lucky runs
+We also learned that one training run can be lucky. The same Hybrid, trained three times with the same settings, scored zero point nine one, zero point nine three, and zero point nine two. So now we train every model five times and report the average and the spread.
+
+[3:45] Scene 10: Where did it look?
+Explainable means the model should show where it looked. We use Grad-CAM, a heat map of the evidence. Right now the heat map points to the same corner for every nodule, so it does not yet show that the model looks at the nodule. Fixing this is our next step.
+
+[4:06] Scene 11: Staying honest
+To stay honest: our labels are radiologists' opinions, not biopsy results. One in three nodules sits right on the border between benign and malignant. And so far we classify nodules that were already found. Finding nodules in full scans, the detection part, is still to be decided with our professor.
+
+[4:28] Scene 12: Wrap-up
+In short: clean data, a fair split, three models, honest numbers, and a clear list of what comes next. Thank you for watching!
+
+------------------------------------------------------------
+Data: LIDC-IDRI, The Cancer Imaging Archive, DOI 10.7937/K9/TCIA.2015.LO9QL9SX
