@@ -164,6 +164,8 @@ python pipelines/02_train.py --allow-cpu --limit 64 --epochs 2 --num-workers 0 -
 
 ## Interactive app
 
+**From a fresh clone, the app opens but only the Random Forest gives predictions.** The two deep models and the heat maps need `best_hybrid_net.pth` and `best_pure_resnet.pth`. These files are not in git and there is no download, so train them first (see Reproduce).
+
 ```bash
 NODULE_RESULTS_DIR=results/phase7_R/all/seed_42 streamlit run app/streamlit_app.py
 # remote GPU server:  ... --server.port 8642 --server.headless true
