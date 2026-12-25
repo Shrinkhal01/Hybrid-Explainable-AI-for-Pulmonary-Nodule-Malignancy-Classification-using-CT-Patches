@@ -194,3 +194,7 @@ The app needs a run trained with all 15 features (checkpoints are about 133 MB e
 ## Credits
 
 Built by Shrinkhal, with **Claude** (Anthropic) as a coding assistant.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data is not: LIDC-IDRI keeps its own **CC BY 3.0** licence, and the 1,176-nodule benchmark made from it keeps **CC BY 4.0**.
