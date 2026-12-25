@@ -1,5 +1,7 @@
 # Hybrid Explainable AI for 3D Lung Nodule Malignancy Prediction
 
+[![CI](https://github.com/Shrinkhal01/hybrid-explainable-ai-for-pulmonary-nodule-malignancy-classification-using-ct-patches/actions/workflows/ci.yml/badge.svg)](https://github.com/Shrinkhal01/hybrid-explainable-ai-for-pulmonary-nodule-malignancy-classification-using-ct-patches/actions/workflows/ci.yml)
+
 A dual-branch model that fuses a **3D ResNet-18** (CT patch) with a **tabular MLP** (15 features) through a learned gate. It is benchmarked against an image-only 3D ResNet-18 and a classical Random Forest, with **occlusion and Grad-CAM explanations scored on every test nodule**, and an interactive **Streamlit** app. Built on the LIDC-IDRI 1,176-nodule benchmark.
 
 > **Research prototype. Not a medical device; not validated for clinical use.**
@@ -162,6 +164,8 @@ python pipelines/02_train.py --allow-cpu --limit 64 --epochs 2 --num-workers 0 -
 
 ## Interactive app
 
+**From a fresh clone, the app opens but only the Random Forest gives predictions.** The two deep models and the heat maps need `best_hybrid_net.pth` and `best_pure_resnet.pth`. These files are not in git and there is no download, so train them first (see Reproduce).
+
 ```bash
 NODULE_RESULTS_DIR=results/phase7_R/all/seed_42 streamlit run app/streamlit_app.py
 # remote GPU server:  ... --server.port 8642 --server.headless true
@@ -194,3 +198,7 @@ The app needs a run trained with all 15 features (checkpoints are about 133 MB e
 ## Credits
 
 Built by Shrinkhal, with **Claude** (Anthropic) as a coding assistant.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). The data is not: LIDC-IDRI keeps its own **CC BY 3.0** licence, and the 1,176-nodule benchmark made from it keeps **CC BY 4.0**.

@@ -1,6 +1,6 @@
 # Dual-Branch Gated Hybrid Network with 3D Explainability (XAI) for Lung Nodule Malignancy Classification
 
-An end-to-end multimodal deep learning framework benchmarking a **Classical Radiomics Baseline**, a **Standalone Volumetric 3D CNN**, and a novel **Dual-Branch Gated Cross-Modal Hybrid Network** with **3D Grad-CAM** on the LIDC-IDRI thoracic CT cohort.
+An end-to-end multimodal deep learning framework benchmarking a **Classical Radiomics Baseline**, a **Standalone Volumetric 3D CNN**, and a **Dual-Branch Gated Cross-Modal Hybrid Network** with **3D Grad-CAM** on the LIDC-IDRI thoracic CT cohort.
 
 ---
 
@@ -10,7 +10,7 @@ Single-modality approaches to pulmonary nodule characterization suffer from fund
 * **Standalone 3D CNNs** are prone to overfitting on small CT cohorts and struggle to learn exact volumetric scaling rules without external guidance.
 * **Classical ML on Radiomics** leverages expert measurements (diameter, calcification, density ratios) but is blind to complex 3D spatial textures, border spiculation, and infiltrative boundaries.
 
-Our **Dual-Branch Hybrid Network (`HybridNoduleNet`)** synergistically fuses both modalities using a learned **Gated Attention Mechanism**:
+Our **Dual-Branch Hybrid Network (`HybridNoduleNet`)** combines both inputs using a learned **Gated Attention Mechanism**. Later tests with 5 seeds found that this fusion adds no measurable benefit over the image-only 3D CNN (see the [README](README.md)):
 
 ```text
 [3D CT Patch: 1×32×32×32]                [15 Tabular Radiomic Features]
