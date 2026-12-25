@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Train + evaluate all three models on ONE GPU of the college server, for several feature
+# Train + evaluate all three models on ONE GPU of a GPU server, for several feature
 # sets and seeds, then summarise. Safe to re-run: finished seed folders are skipped.
 #
 #   GPU=1 bash scripts/train_on_gpu.sh phase7_A                       # all + image, seeds 42-46
