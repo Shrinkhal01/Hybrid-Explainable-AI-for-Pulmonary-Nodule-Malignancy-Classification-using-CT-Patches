@@ -1,5 +1,7 @@
 # Hybrid Explainable AI for 3D Lung Nodule Malignancy Prediction
 
+[![CI](https://github.com/Shrinkhal01/hybrid-explainable-ai-for-pulmonary-nodule-malignancy-classification-using-ct-patches/actions/workflows/ci.yml/badge.svg)](https://github.com/Shrinkhal01/hybrid-explainable-ai-for-pulmonary-nodule-malignancy-classification-using-ct-patches/actions/workflows/ci.yml)
+
 A dual-branch model that fuses a **3D ResNet-18** (CT patch) with a **tabular MLP** (15 features) through a learned gate. It is benchmarked against an image-only 3D ResNet-18 and a classical Random Forest, with **occlusion and Grad-CAM explanations scored on every test nodule**, and an interactive **Streamlit** app. Built on the LIDC-IDRI 1,176-nodule benchmark.
 
 > **Research prototype. Not a medical device; not validated for clinical use.**
